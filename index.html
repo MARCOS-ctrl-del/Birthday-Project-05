@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Gurl!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; background: #fff5f7; margin: 0; touch-action: manipulation; }
+        .handwriting { font-family: 'Dancing Script', cursive; }
+        .page { display: none; min-height: 100vh; width: 100vw; position: absolute; top: 0; left: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .active { display: flex; }
+        
+        /* Floating Hearts */
+        .heart { position: absolute; color: #ff4d6d; pointer-events: none; animation: float 4s linear infinite; z-index: 10; }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page 3 Star Background */
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle var(--duration) infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        /* Real Cake & Candle */
+        .cake-container { position: relative; width: 180px; height: 120px; margin-top: 40px; }
+        .cake-base { width: 100%; height: 80px; background: #f39c12; border-radius: 10px 10px 0 0; position: absolute; bottom: 0; box-shadow: inset 0 -10px 0 #d35400; }
+        .cake-icing { width: 110%; height: 30px; background: #fdfefe; position: absolute; top: 10px; left: -5%; border-radius: 20px; }
+        .candle { width: 10px; height: 45px; background: repeating-linear-gradient(45deg, #ff758c, #ff758c 5px, #fff 5px, #fff 10px); position: absolute; top: -35px; left: 50%; transform: translateX(-50%); border-radius: 3px; }
+        .flame { width: 16px; height: 26px; background: radial-gradient(#fff, #f1c40f, #e67e22); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; position: absolute; top: -25px; left: -3px; box-shadow: 0 0 15px #f1c40f; transition: 0.4s ease-out; }
+        .flame.out { opacity: 0; transform: scale(0); }
+
+        /* Balloon Pop Mechanics */
+        .balloon { width: 75px; height: 95px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 30px; transition: 0.3s; box-shadow: inset -5px -5px 0 rgba(0,0,0,0.2); }
+        .revealed-img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #ff4d6d; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        
+        /* Landscape Final Photo */
+        .landscape-photo { width: 90vw; max-width: 500px; height: 220px; object-fit: cover; border-radius: 15px; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body>
+
+    <audio id="audio1" src="music1.mp3" preload="auto"></audio>
+    <audio id="audio2" src="music2.mp3" preload="auto"></audio>
+
+    <div id="page1" class="page active">
+        <h1 class="handwriting text-5xl text-pink-600 mb-8">Happy Birthday Gurl</h1>
+        <img src="p1.jpg" class="w-52 h-52 rounded-full border-4 border-pink-300 object-cover shadow-2xl mb-12">
+        <button onclick="goToPage(2)" class="bg-pink-500 text-white p-5 rounded-full shadow-lg animate-bounce active:scale-90 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z"/></svg>
+        </button>
+    </div>
+
+    <div id="page2" class="page bg-pink-50">
+        <p id="typewriter" class="text-xl text-pink-700 italic font-semibold mb-10 px-6 min-h-[70px]"></p>
+        
+        <div class="flex justify-center items-center gap-4 px-4 mb-10">
+            <img src="p2.jpg" class="w-[45%] h-48 object-cover rounded-2xl shadow-lg border-2 border-white">
+            <img src="p3.jpg" class="w-[45%] h-48 object-cover rounded-2xl shadow-lg border-2 border-white">
+        </div>
+        
+        <button id="msgBtn" onclick="revealMessage()" class="mt-12 opacity-0 transition-opacity duration-1000 bg-pink-500 text-white px-10 py-3 rounded-full shadow-lg font-bold">
+            Open Message 📩
+        </button>
+
+        <div id="longMessage" class="hidden mt-6 p-6 bg-white/95 backdrop-blur rounded-3xl mx-6 shadow-xl text-gray-800 text-sm leading-relaxed border-b-4 border-pink-400">
+            "This birthday, I wish you abundant happiness and love. May all your dreams turn into reality and may lady luck visit your home today. Happy birthday to one of the sweetest people I’ve ever known"
+        </div>
+
+        <button onclick="goToPage(3)" id="nextBtn" class="hidden mt-8 text-4xl animate-pulse">Click me</button>
+    </div>
+
+    <div id="page3" class="page bg-slate-900 text-white overflow-hidden">
+        <div id="star-container"></div> 
+
+        <div id="cakeSection" class="z-20">
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="cake-base"></div>
+                <div class="cake-icing"></div>
+                <div class="candle"><div id="flame" class="flame"></div></div>
+            </div>
+            <p class="mt-16 text-pink-400 font-bold animate-pulse text-sm">TAP THE CANDLE TO BLOW</p>
+        </div>
+
+        <div id="balloonSection" class="hidden z-20 mt-10 grid grid-cols-3 gap-4">
+            <div id="wrap1" class="flex flex-col items-center">
+                <div id="b1" onclick="pop(1)" class="balloon bg-red-500">🎈</div>
+                <div id="res1" class="hidden"><img src="p4.jpg" class="revealed-img"></div>
+            </div>
+            <div id="wrap2" class="flex flex-col items-center">
+                <div id="b2" onclick="pop(2)" class="balloon bg-sky-500">🎈</div>
+                <div id="res2" class="hidden"><img src="p5.jpg" class="revealed-img"></div>
+            </div>
+            <div id="wrap3" class="flex flex-col items-center">
+                <div id="b3" onclick="pop(3)" class="balloon bg-yellow-500">🎈</div>
+                <div id="res3" class="hidden"><img src="p6.jpg" class="revealed-img"></div>
+            </div>
+        </div>
+
+        <div id="finalSection" class="hidden z-20 flex flex-col items-center p-4">
+            <img src="p7.jpg" class="landscape-photo mb-6">
+            <h2 class="handwriting text-5xl text-pink-400 drop-shadow-lg">Stay Blessed ✨</h2>
+        </div>
+    </div>
+
+    <script>
+        const audio1 = document.getElementById('audio1');
+        const audio2 = document.getElementById('audio2');
+
+        function createEffects() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+
+            if(document.getElementById('page3').classList.contains('active')) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 'px';
+                star.style.width = size; star.style.height = size;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.setProperty('--duration', (Math.random() * 3 + 1) + 's');
+                document.getElementById('star-container').appendChild(star);
+                setTimeout(() => star.remove(), 3000);
+            }
+        }
+        setInterval(createEffects, 300);
+
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+
+            if(pageNum === 2) {
+                audio1.play().catch(e => console.log("Audio play blocked"));
+                typeWriter("Many many happy returns of the day! Have a great year ahead", 0);
+            }
+            if(pageNum === 3) {
+                audio1.pause();
+                audio2.play().catch(e => console.log("Audio play blocked"));
+            }
+        }
+
+        function typeWriter(text, i) {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 50);
+            } else {
+                document.getElementById('msgBtn').classList.remove('opacity-0');
+            }
+        }
+
+        function revealMessage() {
+            document.getElementById('longMessage').classList.remove('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function blowCandle() {
+            document.getElementById('flame').classList.add('out');
+            confetti({ particleCount: 100, spread: 70, origin: { x: 0, y: 0.8 } });
+            confetti({ particleCount: 100, spread: 70, origin: { x: 1, y: 0.8 } });
+
+            setTimeout(() => {
+                document.getElementById('cakeSection').style.display = 'none';
+                document.getElementById('balloonSection').classList.remove('hidden');
+            }, 1000);
+        }
+
+        let poppedCount = 0;
+        function pop(id) {
+            document.getElementById('b' + id).style.display = 'none';
+            document.getElementById('res' + id).classList.remove('hidden');
+            poppedCount++;
+            
+            if(poppedCount === 3) {
+                setTimeout(() => {
+                    document.getElementById('balloonSection').style.display = 'none';
+                    document.getElementById('finalSection').classList.remove('hidden');
+                    confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
